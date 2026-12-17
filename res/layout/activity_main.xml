@@ -1,60 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mac Clash 全局代理控制"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:paddingBottom="16dp" />
-
-    <TextView
-        android:id="@+id/status"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="monospace"
-        android:text="读取中..."
-        android:textSize="15sp"
-        android:paddingBottom="24dp" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <Button
-        android:id="@+id/btn_on"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="开启代理 (100.99.182.3:7890)" />
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mac Clash 代理控制"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp" />
 
-    <Button
-        android:id="@+id/btn_off"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="关闭代理" />
+        <LinearLayout
+            android:id="@+id/perm_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="#33FF6D00"
+            android:padding="12dp">
 
-    <Button
-        android:id="@+id/btn_test"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="测试 Mac (100.99.182.3) 连通性" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚠ 未授予 WRITE_SECURE_SETTINGS，开关无效。用电脑执行："
+                android:textSize="13sp" />
 
-    <TextView
-        android:id="@+id/test_result"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fontFamily="monospace"
-        android:paddingTop="16dp"
-        android:text=""
-        android:textSize="14sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true"
+                android:text="adb shell pm grant com.yuncan.clashctl android.permission.WRITE_SECURE_SETTINGS"
+                android:textSize="12sp"
+                android:paddingTop="4dp" />
 
-    <TextView
-        android:id="@+id/hint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="24dp"
-        android:text="提示：下拉通知栏的「Clash代理」磁贴也可一键开关。\n使用期间请保持手机 Tailscale 已连接。"
-        android:textSize="13sp" />
-</LinearLayout>
+            <Button
+                android:id="@+id/btn_copy_adb"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="复制命令" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="读取中..."
+            android:textSize="14sp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Switch
+                android:id="@+id/proxy_switch"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="系统代理"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btn_addr"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="编辑地址" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="连通性测试" />
+
+        <TextView
+            android:id="@+id/test_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:paddingTop="8dp" />
+
+        <Switch
+            android:id="@+id/auto_switch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="自动模式（Tailscale 连接时开启）"
+            android:textSize="16sp"
+            android:paddingTop="16dp" />
+
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="提示：下拉通知栏的「Clash代理」磁贴也可一键开关。自动模式经前台通知保活，重启后自动恢复。"
+            android:textSize="13sp"
+            android:paddingTop="16dp" />
+    </LinearLayout>
+</ScrollView>
