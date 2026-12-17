@@ -62,8 +62,8 @@ public final class ProxyStore {
         return addr(c).equals(current(c));
     }
 
-    /** 开启：先保存现有值（除非已经是目标值），再写目标。 */
-    public static void enable(Context c) {
+    /** 开启：先保存现有值（除非已经是目标值），再写目标。写入失败（未授权）返回 false。 */
+    public static boolean enable(Context c) {
         String cur = current(c);
         String target = addr(c);
         if (!target.equals(cur)) {
@@ -71,17 +71,27 @@ public final class ProxyStore {
             if (cur == null) e.remove(KEY_PREV); else e.putString(KEY_PREV, cur);
             e.apply();
         }
-        Settings.Global.putString(c.getContentResolver(), Settings.Global.HTTP_PROXY, target);
+        try {
+            Settings.Global.putString(c.getContentResolver(), Settings.Global.HTTP_PROXY, target);
+        } catch (SecurityException e) {
+            return false;
+        }
+        return true;
     }
 
-    /** 关闭：还原 enable 时保存的旧值（可能为 null），并清除保存。 */
-    public static void disable(Context c) {
+    /** 关闭：还原 enable 时保存的旧值（可能为 null），并清除保存。写入失败（未授权）返回 false。 */
+    public static boolean disable(Context c) {
         String prev = prefs(c).getString(KEY_PREV, null);
-        Settings.Global.putString(c.getContentResolver(), Settings.Global.HTTP_PROXY, prev);
+        try {
+            Settings.Global.putString(c.getContentResolver(), Settings.Global.HTTP_PROXY, prev);
+        } catch (SecurityException e) {
+            return false;
+        }
         prefs(c).edit().remove(KEY_PREV).apply();
+        return true;
     }
 
-    public static void toggle(Context c) {
-        if (isOn(c)) disable(c); else enable(c);
+    public static boolean toggle(Context c) {
+        return isOn(c) ? disable(c) : enable(c);
     }
 }

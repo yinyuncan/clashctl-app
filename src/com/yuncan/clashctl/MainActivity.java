@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
     private Switch proxySwitch;
     private Switch autoSwitch;
     private Button addrButton;
+    private boolean syncing;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ContentObserver observer = new ContentObserver(main) {
@@ -50,7 +51,13 @@ public class MainActivity extends Activity {
         addrButton = findViewById(R.id.btn_addr);
 
         proxySwitch.setOnCheckedChangeListener((v, checked) -> {
-            if (checked) ProxyStore.enable(this); else ProxyStore.disable(this);
+            if (syncing) return;
+            boolean ok = checked ? ProxyStore.enable(this) : ProxyStore.disable(this);
+            if (!ok) {
+                android.widget.Toast.makeText(this,
+                        "写入系统代理失败：需要 WRITE_SECURE_SETTINGS 授权（见顶部命令）",
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
             refresh();
         });
 
@@ -104,8 +111,10 @@ public class MainActivity extends Activity {
 
     private void refresh() {
         permBanner.setVisibility(ProxyStore.isGranted(this) ? View.GONE : View.VISIBLE);
+        syncing = true;
         proxySwitch.setChecked(ProxyStore.isOn(this));
         autoSwitch.setChecked(ProxyStore.isAuto(this));
+        syncing = false;
         addrButton.setText("编辑 " + ProxyStore.addr(this));
         String cur = ProxyStore.current(this);
         status.setText("系统代理:  " + (cur == null ? "未设置" : cur)
@@ -142,6 +151,7 @@ public class MainActivity extends Activity {
                     } catch (NumberFormatException ex) {
                         p = ProxyStore.DEFAULT_PORT;
                     }
+                    if (p < 1 || p > 65535) p = ProxyStore.DEFAULT_PORT;
                     if (!h.isEmpty()) {
                         ProxyStore.setAddr(this, h, p);
                         refresh();
