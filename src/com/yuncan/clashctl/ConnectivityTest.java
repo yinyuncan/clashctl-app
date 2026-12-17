@@ -1,5 +1,7 @@
 package com.yuncan.clashctl;
 
+import android.content.Context;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -14,11 +16,11 @@ public final class ConnectivityTest {
 
     private ConnectivityTest() {}
 
-    public static String run(String host, int port) {
+    public static String run(Context c, String host, int port) {
         StringBuilder sb = new StringBuilder();
         sb.append(tcpCheck(host, port));
         sb.append("\n").append(httpCheck(host, port));
-        sb.append("\nTailscale: ").append(Tailscale.isUp() ? "已连接" : "未检测到 100.64/10 地址");
+        sb.append("\nTailscale: ").append(Tailscale.isUp(c) ? "已连接" : "未检测到 100.64/10 地址");
         return sb.toString();
     }
 

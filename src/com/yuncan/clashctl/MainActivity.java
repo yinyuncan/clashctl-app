@@ -1,6 +1,7 @@
 package com.yuncan.clashctl;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -38,9 +39,10 @@ public class MainActivity extends Activity {
                 testResult.setText("测试中...");
                 final String host = ProxyStore.host(MainActivity.this);
                 final int port = ProxyStore.port(MainActivity.this);
+                final Context ctx = MainActivity.this;
                 new Thread(new Runnable() {
                     @Override public void run() {
-                        final String r = ConnectivityTest.run(host, port);
+                        final String r = ConnectivityTest.run(ctx, host, port);
                         new android.os.Handler(android.os.Looper.getMainLooper()).post(
                                 new Runnable() {
                                     @Override public void run() { testResult.setText(r); }
@@ -59,6 +61,6 @@ public class MainActivity extends Activity {
         status.setText("当前系统代理: " + (cur == null ? "未设置" : cur)
                 + "\n目标代理:     " + ProxyStore.addr(this)
                 + "\n状态: " + (on ? "● 已开启（走 Mac Clash）" : "○ 已关闭（手机直连）")
-                + "\nTailscale:  " + (Tailscale.isUp() ? "● 已连接" : "○ 未检测到"));
+                + "\nTailscale:  " + (Tailscale.isUp(this) ? "● 已连接" : "○ 未检测到"));
     }
 }

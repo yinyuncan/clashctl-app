@@ -12,6 +12,7 @@ import android.net.LinkProperties;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
+import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -39,21 +40,36 @@ public class AutoProxyService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        nm.createNotificationChannel(new NotificationChannel(
-                CHANNEL, "自动代理", NotificationManager.IMPORTANCE_LOW));
+        final String contentText = Tailscale.isUp(this) ? "监控中：Tailscale 已连接" : "监控中：等待 Tailscale";
+        final PendingIntent tap = PendingIntent.getActivity(this, 0,
+                new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
 
-        Notification n = new Notification.Builder(this, CHANNEL)
-                .setSmallIcon(android.R.drawable.ic_menu_manage)
-                .setContentTitle("Clash 自动代理")
-                .setContentText(Tailscale.isUp() ? "监控中：Tailscale 已连接" : "监控中：等待 Tailscale")
-                .setContentIntent(PendingIntent.getActivity(this, 0,
-                        new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE))
-                .setOngoing(true)
-                .build();
+        Notification n;
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            nm.createNotificationChannel(new NotificationChannel(
+                    CHANNEL, "自动代理", NotificationManager.IMPORTANCE_LOW));
+            n = new Notification.Builder(this, CHANNEL)
+                    .setSmallIcon(android.R.drawable.ic_menu_manage)
+                    .setContentTitle("Clash 自动代理")
+                    .setContentText(contentText)
+                    .setContentIntent(tap)
+                    .setOngoing(true)
+                    .build();
+        } else {
+            n = new Notification.Builder(this)
+                    .setSmallIcon(android.R.drawable.ic_menu_manage)
+                    .setContentTitle("Clash 自动代理")
+                    .setContentText(contentText)
+                    .setContentIntent(tap)
+                    .setPriority(Notification.PRIORITY_LOW)
+                    .setOngoing(true)
+                    .build();
+        }
         startForeground(NOTIF_ID, n);
 
         ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        unregisterCallback();
         callback = new ConnectivityManager.NetworkCallback() {
             @Override public void onAvailable(Network network) { scheduleCheck(); }
             @Override public void onLost(Network network) { scheduleCheck(); }
@@ -75,20 +91,27 @@ public class AutoProxyService extends Service {
 
     private void check() {
         pendingCheck = null;
-        boolean up = Tailscale.isUp();
+        boolean up = Tailscale.isUp(this);
         boolean on = ProxyStore.isOn(this);
         if (up && !on) ProxyStore.enable(this);
         else if (!up && on) ProxyStore.disable(this);
     }
 
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
+    private void unregisterCallback() {
         if (callback != null) {
             try {
                 ((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE))
                         .unregisterNetworkCallback(callback);
             } catch (Exception ignored) {}
+            callback = null;
         }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        main.removeCallbacksAndMessages(null);
+        pendingCheck = null;
+        unregisterCallback();
     }
 }

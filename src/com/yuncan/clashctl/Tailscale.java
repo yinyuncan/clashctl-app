@@ -1,23 +1,33 @@
 package com.yuncan.clashctl;
 
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkAddress;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+
 import java.net.Inet4Address;
 import java.net.InetAddress;
-import java.net.NetworkInterface;
-import java.util.Collections;
 
-/** Tailscale 节点地址落在 100.64.0.0/10（CGNAT）。按地址检测，不依赖接口名。 */
+/** Tailscale 走 VpnService：其网络带 TRANSPORT_VPN 且持有 100.64.0.0/10（CGNAT）地址。
+ *  运营商蜂窝口也常分 100.64/10，但那是 TRANSPORT_CELLULAR —— 故必须同时要求 VPN 传输。 */
 public final class Tailscale {
 
     private Tailscale() {}
 
-    public static boolean isUp() {
-        try {
-            for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
-                for (InetAddress addr : Collections.list(ni.getInetAddresses())) {
-                    if (addr instanceof Inet4Address && inCgnat(addr)) return true;
-                }
+    public static boolean isUp(Context c) {
+        ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) return false;
+        for (Network n : cm.getAllNetworks()) {
+            NetworkCapabilities caps = cm.getNetworkCapabilities(n);
+            if (caps == null || !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) continue;
+            LinkProperties lp = cm.getLinkProperties(n);
+            if (lp == null) continue;
+            for (LinkAddress la : lp.getLinkAddresses()) {
+                InetAddress addr = la.getAddress();
+                if (addr instanceof Inet4Address && inCgnat(addr)) return true;
             }
-        } catch (Exception ignored) {
         }
         return false;
     }
