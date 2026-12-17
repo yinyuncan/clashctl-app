@@ -23,3 +23,4 @@ Android 小工具：一键把系统全局代理（`Settings.Global.HTTP_PROXY`�
 - 代理地址可编辑（IP 或 Tailscale MagicDNS 主机名），持久化于 SharedPreferences
 - 连通性测试：TCP 端口 + 经代理 HTTP 204 端到端
 - Tailscale 连接检测；自动模式（前台服务）：连接时开代理、断开时还原
+- 代理开启时编辑地址：状态会显示为「关闭」（地址不匹配），下次网络变化按新地址重开；之后关闭时还原改地址前保存的旧值

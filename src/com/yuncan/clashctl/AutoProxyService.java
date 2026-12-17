@@ -29,7 +29,9 @@ public class AutoProxyService extends Service {
     private Runnable pendingCheck;
 
     static void start(Context c) {
-        c.startForegroundService(new Intent(c, AutoProxyService.class));
+        Intent i = new Intent(c, AutoProxyService.class);
+        if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
+        else c.startService(i);
     }
 
     static void stop(Context c) {

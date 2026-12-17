@@ -62,6 +62,7 @@ public class MainActivity extends Activity {
         });
 
         autoSwitch.setOnCheckedChangeListener((v, checked) -> {
+            if (syncing) return;
             ProxyStore.setAuto(this, checked);
             if (checked) {
                 if (Build.VERSION.SDK_INT >= 33
