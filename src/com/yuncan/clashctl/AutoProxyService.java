@@ -38,6 +38,7 @@ public class AutoProxyService extends Service {
 
     @Override public IBinder onBind(Intent intent) { return null; }
 
+    @SuppressWarnings("deprecation")
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         final String contentText = Tailscale.isUp(this) ? "监控中：Tailscale 已连接" : "监控中：等待 Tailscale";

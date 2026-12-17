@@ -16,6 +16,7 @@ public final class Tailscale {
 
     private Tailscale() {}
 
+    @SuppressWarnings("deprecation")
     public static boolean isUp(Context c) {
         ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm == null) return false;
