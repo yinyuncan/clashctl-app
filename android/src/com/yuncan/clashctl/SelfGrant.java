@@ -29,6 +29,7 @@ import java.security.KeyPairGenerator;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.cert.Certificate;
+import java.security.interfaces.RSAPrivateCrtKey;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.ArrayList;
@@ -122,7 +123,7 @@ final class SelfGrant {
                     try {
                         PrivateKey key = key(a);
                         PairingConnectionCtx ctx = new PairingConnectionCtx(
-                                hosts.get(i), ad.port, code.getBytes("UTF-8"), key, cert(publicKey(a, key)),
+                                hosts.get(i), ad.port, code.getBytes("UTF-8"), key, cert(a, key),
                                 DEVICE_NAME);
                         ctx.start();
                         ctx.close();
@@ -197,7 +198,7 @@ final class SelfGrant {
                 PrivateKey key = key(a);
                 conn = new AdbConnection.Builder(hosts(a, hp.host).get(0), hp.port)
                         .setPrivateKey(key)
-                        .setCertificate(cert(publicKey(a, key)))
+                        .setCertificate(cert(a, key))
                         .setDeviceName(DEVICE_NAME)
                         .setApi(Build.VERSION.SDK_INT)
                         .connect(15, TimeUnit.SECONDS, true);
@@ -307,31 +308,15 @@ final class SelfGrant {
         return kp.getPrivate();
     }
 
-    private static PublicKey publicKey(Context c, PrivateKey key) throws Exception {
+    private static PublicKey publicKey(PrivateKey key) throws Exception {
+        RSAPrivateCrtKey crt = (RSAPrivateCrtKey) key;
         return KeyFactory.getInstance("RSA").generatePublic(
-                new java.security.spec.RSAPublicKeySpec(
-                        java.security.interfaces.RSAPrivateCrtKey.class.cast(key).getModulus(),
-                        java.security.interfaces.RSAPrivateCrtKey.class.cast(key).getPublicExponent()));
+                new java.security.spec.RSAPublicKeySpec(crt.getModulus(), crt.getPublicExponent()));
     }
 
-    /** libadb 只用它取公钥；配对与连接过程不会要求客户端证书。 */
-    private static Certificate cert(PublicKey pub) {
-        return new PubCert(pub);
-    }
-
-    private static final class PubCert extends Certificate {
-        private final PublicKey pub;
-
-        PubCert(PublicKey pub) {
-            super("clashctl");
-            this.pub = pub;
-        }
-
-        @Override public byte[] getEncoded() { return null; }
-        @Override public PublicKey getPublicKey() { return pub; }
-        @Override public void verify(PublicKey key) {}
-        @Override public void verify(PublicKey key, String sigProvider) {}
-        @Override public String toString() { return "clashctl"; }
+    /** 配对的 TLS 握手要求客户端出示 X.509 证书，用 adb 密钥自签一张。 */
+    private static Certificate cert(PrivateKey key) throws Exception {
+        return SelfSignedCert.create((RSAPrivateCrtKey) key, (RSAPublicKey) publicKey(key));
     }
 
     private static EditText input(Context c, String hint, int type) {
