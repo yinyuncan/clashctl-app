@@ -123,7 +123,7 @@ final class SelfGrant {
                     try {
                         PrivateKey key = key(a);
                         PairingConnectionCtx ctx = new PairingConnectionCtx(
-                                hosts.get(i), ad.port, code.getBytes("UTF-8"), key, cert(a, key),
+                                hosts.get(i), ad.port, code.getBytes("UTF-8"), key, cert(key),
                                 DEVICE_NAME);
                         ctx.start();
                         ctx.close();
@@ -198,7 +198,7 @@ final class SelfGrant {
                 PrivateKey key = key(a);
                 conn = new AdbConnection.Builder(hosts(a, hp.host).get(0), hp.port)
                         .setPrivateKey(key)
-                        .setCertificate(cert(a, key))
+                        .setCertificate(cert(key))
                         .setDeviceName(DEVICE_NAME)
                         .setApi(Build.VERSION.SDK_INT)
                         .connect(15, TimeUnit.SECONDS, true);
