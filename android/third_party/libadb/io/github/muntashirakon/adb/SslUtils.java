@@ -48,7 +48,10 @@ final class SslUtils {
             customConscrypt = false;
         }
         System.out.println("Using " + (customConscrypt ? "custom" : "default") + " TLSv1.3 provider...");
-        sslContext.init(new KeyManager[]{getKeyManager(keyPair)},
+        // clashctl: no client certificate. adb pairing and the STLS upgrade authenticate with
+        // the RSA key in the adb protocol itself, and the platform TLS stack requires a real
+        // X509Certificate if a KeyManager is installed.
+        sslContext.init(null,
                 new X509TrustManager[]{getAllAcceptingTrustManager()},
                 new SecureRandom());
         return sslContext;
