@@ -83,7 +83,7 @@ echo "== javac =="
 "$JAVA_HOME/bin/javac" --release 8 -nowarn \
   -cp "$AJ" \
   -d build/classes \
-  $(find src build/gen -name "*.java")
+  $(find src third_party build/gen -name "*.java")
 
 echo "== d8 =="
 "$BT/d8" --release --lib "$AJ" --min-api 24 --output build/dex \
