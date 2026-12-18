@@ -1,6 +1,21 @@
+# Local environment config (contains personal IP / Team ID)
+.env
+ios/ClashCtl/Resources/GeneratedConfig.plist
+
+# Build outputs & signing artifacts
 build/
+android/build/
+ios/build/
+ios/build-ios/
+mac/pacd
 *.apk
 *.idsig
-debug.keystore
+*.keystore
+
+# macOS / Finder / Xcode user state
 .DS_Store
+*.xcuserstate
+xcuserdata/
+
+# Local working plans / specs
 docs/superpowers/

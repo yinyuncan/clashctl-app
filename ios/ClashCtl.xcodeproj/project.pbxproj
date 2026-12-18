@@ -1,0 +1,367 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08AB9227563231DE230BF084 /* ConnectivityTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A8A23DB79D5F08365E2631 /* ConnectivityTest.swift */; };
+		4609B245F25647A8A57099CF /* PacClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FAFAB879EEEE17639EB789 /* PacClient.swift */; };
+		4CB17AC5B9AEAC080CD98D78 /* ProxyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00EF6865C8800A7A803E12E /* ProxyStore.swift */; };
+		736EFB218C8504F4CCC6C2C8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF1AE3327E2FDBCEFAE5D87 /* HomeView.swift */; };
+		AED28DECCE44A7697C17F676 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5BC5E6F8DCF2578B8034CB57 /* Assets.xcassets */; };
+		BA86CFD51E249B0C04776671 /* ClashCtlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94F099F6E85C12104A2268D9 /* ClashCtlApp.swift */; };
+		C614587915A604367BA86E34 /* GeneratedConfig.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3706B7ABE09CF49517297D1B /* GeneratedConfig.plist */; };
+		CF5F05AA427A4149B5EBE9EF /* Tailscale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D9E1CEAAA8F06522A69239 /* Tailscale.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02A8A23DB79D5F08365E2631 /* ConnectivityTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectivityTest.swift; sourceTree = "<group>"; };
+		1EF1AE3327E2FDBCEFAE5D87 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		27FAFAB879EEEE17639EB789 /* PacClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacClient.swift; sourceTree = "<group>"; };
+		3706B7ABE09CF49517297D1B /* GeneratedConfig.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = GeneratedConfig.plist; sourceTree = "<group>"; };
+		5BC5E6F8DCF2578B8034CB57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		72D9E1CEAAA8F06522A69239 /* Tailscale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tailscale.swift; sourceTree = "<group>"; };
+		94F099F6E85C12104A2268D9 /* ClashCtlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClashCtlApp.swift; sourceTree = "<group>"; };
+		C00EF6865C8800A7A803E12E /* ProxyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyStore.swift; sourceTree = "<group>"; };
+		D2E5601C111D8AF19D9BF39D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E85CA4AA9430AA588CF16B1E /* ClashCtl.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ClashCtl.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		13741E4F660AEF029B360461 = {
+			isa = PBXGroup;
+			children = (
+				9FD0873E9AFD42B82CBD8690 /* ClashCtl */,
+				37209306FC0B335563E1CE3B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		37209306FC0B335563E1CE3B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E85CA4AA9430AA588CF16B1E /* ClashCtl.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		53AE6EBBFD1583FB4DA207D9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				5BC5E6F8DCF2578B8034CB57 /* Assets.xcassets */,
+				3706B7ABE09CF49517297D1B /* GeneratedConfig.plist */,
+				D2E5601C111D8AF19D9BF39D /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		756DA5744C7091EC8138E128 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				02A8A23DB79D5F08365E2631 /* ConnectivityTest.swift */,
+				27FAFAB879EEEE17639EB789 /* PacClient.swift */,
+				C00EF6865C8800A7A803E12E /* ProxyStore.swift */,
+				72D9E1CEAAA8F06522A69239 /* Tailscale.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		927A408049EA3DF7CFDFEC0E /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				1EF1AE3327E2FDBCEFAE5D87 /* HomeView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		9FD0873E9AFD42B82CBD8690 /* ClashCtl */ = {
+			isa = PBXGroup;
+			children = (
+				94F099F6E85C12104A2268D9 /* ClashCtlApp.swift */,
+				756DA5744C7091EC8138E128 /* Core */,
+				53AE6EBBFD1583FB4DA207D9 /* Resources */,
+				927A408049EA3DF7CFDFEC0E /* UI */,
+			);
+			path = ClashCtl;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EFA6E513DC1E6D9BCA30A562 /* ClashCtl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88669ABFAC72F8D2C62787BD /* Build configuration list for PBXNativeTarget "ClashCtl" */;
+			buildPhases = (
+				758B9C1D3DEC098BF337412C /* Sources */,
+				E32B476549E186205618D24D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClashCtl;
+			packageProductDependencies = (
+			);
+			productName = ClashCtl;
+			productReference = E85CA4AA9430AA588CF16B1E /* ClashCtl.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F95874F7980588787465D20B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EFA6E513DC1E6D9BCA30A562 = {
+						DevelopmentTeam = HAT8GTTG48;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 630429D3B1F9318CFD4FCE50 /* Build configuration list for PBXProject "ClashCtl" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 13741E4F660AEF029B360461;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 37209306FC0B335563E1CE3B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EFA6E513DC1E6D9BCA30A562 /* ClashCtl */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E32B476549E186205618D24D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AED28DECCE44A7697C17F676 /* Assets.xcassets in Resources */,
+				C614587915A604367BA86E34 /* GeneratedConfig.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		758B9C1D3DEC098BF337412C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA86CFD51E249B0C04776671 /* ClashCtlApp.swift in Sources */,
+				08AB9227563231DE230BF084 /* ConnectivityTest.swift in Sources */,
+				736EFB218C8504F4CCC6C2C8 /* HomeView.swift in Sources */,
+				4609B245F25647A8A57099CF /* PacClient.swift in Sources */,
+				4CB17AC5B9AEAC080CD98D78 /* ProxyStore.swift in Sources */,
+				CF5F05AA427A4149B5EBE9EF /* Tailscale.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		87F1F919129B881F5637635D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D23D695918964EBB4AABB526 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DB3DD00D811D48D0028683DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = HAT8GTTG48;
+				INFOPLIST_FILE = ClashCtl/Resources/Info.plist;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuncan.clashctl;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		E2B337640DB39147E87479BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = HAT8GTTG48;
+				INFOPLIST_FILE = ClashCtl/Resources/Info.plist;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuncan.clashctl;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		630429D3B1F9318CFD4FCE50 /* Build configuration list for PBXProject "ClashCtl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D23D695918964EBB4AABB526 /* Debug */,
+				87F1F919129B881F5637635D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88669ABFAC72F8D2C62787BD /* Build configuration list for PBXNativeTarget "ClashCtl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2B337640DB39147E87479BF /* Debug */,
+				DB3DD00D811D48D0028683DB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F95874F7980588787465D20B /* Project object */;
+}

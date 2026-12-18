@@ -9,8 +9,8 @@ import android.provider.Settings;
 /** 代理地址配置 + Settings.Global.HTTP_PROXY 读写 + 保存/还原旧值。 */
 public final class ProxyStore {
 
-    public static final String DEFAULT_HOST = "100.99.182.3";
-    public static final int DEFAULT_PORT = 7890;
+    public static final String DEFAULT_HOST = BuildConfig.DEFAULT_HOST;
+    public static final int DEFAULT_PORT = BuildConfig.DEFAULT_PORT;
 
     private static final String PREFS = "clashctl";
     private static final String KEY_HOST = "proxy_host";
