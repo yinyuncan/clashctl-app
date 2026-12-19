@@ -60,13 +60,15 @@ public class MainActivity extends Activity {
         addrView = findViewById(R.id.addr);
         autoSwitch = findViewById(R.id.auto_switch);
 
+        ShizukuGrant.init(this);
+
         toggleButton.setOnClickListener(v -> {
             if (ProxyStore.isOn(this)) {
                 ProxyStore.disable(this);
             } else if (ProxyStore.isGranted(this)) {
                 ProxyStore.enable(this);
             } else {
-                SelfGrant.start(this);
+                ShizukuGrant.start(this);
                 return;
             }
             refresh();
@@ -102,7 +104,7 @@ public class MainActivity extends Activity {
             }).start();
         });
 
-        findViewById(R.id.btn_self_grant).setOnClickListener(v -> SelfGrant.start(this));
+        findViewById(R.id.btn_self_grant).setOnClickListener(v -> ShizukuGrant.start(this));
         findViewById(R.id.btn_copy_adb).setOnClickListener(v -> showAdbCommand());
     }
 
@@ -112,6 +114,12 @@ public class MainActivity extends Activity {
         getContentResolver().registerContentObserver(
                 Settings.Global.getUriFor(Settings.Global.HTTP_PROXY), false, observer);
         refresh();
+    }
+
+    @Override
+    protected void onDestroy() {
+        ShizukuGrant.release();
+        super.onDestroy();
     }
 
     @Override

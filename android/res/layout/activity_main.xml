@@ -52,7 +52,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Android 只允许经 adb 授权的应用修改系统代理。授权后重启、关闭无线调试都不会失效。"
+                android:text="Android 只允许经 adb 授权的应用修改系统代理。如果装了 Shizuku，点下面的按钮即可在手机上完成授权，不需要电脑。授权只需一次，之后可以关掉 Shizuku。"
                 android:textColor="@color/warning_text"
                 android:textSize="13sp"
                 android:paddingTop="4dp"
@@ -69,7 +69,7 @@
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:text="一键授权" />
+                android:text="一键授权（通过 Shizuku）" />
 
             <TextView
                 android:id="@+id/btn_copy_adb"

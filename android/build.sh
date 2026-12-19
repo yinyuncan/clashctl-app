@@ -79,19 +79,22 @@ echo "== aapt2 link =="
   -R build/res.zip --java build/gen \
   --min-sdk-version 24 --target-sdk-version 34 --auto-add-overlay
 
+echo "== aidl (Shizuku API) =="
+"$BT/aidl" --lang=java -I third_party/shizuku/aidl -I "$AJ" -o build/gen \
+  $(find third_party/shizuku/aidl -name "*.aidl")
+
 echo "== javac =="
 "$JAVA_HOME/bin/javac" --release 8 -nowarn \
-  -cp "$AJ:$PROJ/third_party/conscrypt/classes.jar" \
+  -cp "$AJ" \
   -d build/classes \
   $(find src third_party build/gen -name "*.java")
 
 echo "== d8 =="
 "$BT/d8" --release --lib "$AJ" --min-api 24 --output build/dex \
-  $(find build/classes -name "*.class") third_party/conscrypt/classes.jar
+  $(find build/classes -name "*.class")
 
-echo "== package dex + native libs into apk =="
-(cd build/dex && zip -q "$PROJ/build/base.apk" classes*.dex)
-(cd third_party/conscrypt && zip -q -r "$PROJ/build/base.apk" lib)
+echo "== package dex into apk =="
+(cd build/dex && zip -q "$PROJ/build/base.apk" classes.dex)
 
 echo "== zipalign =="
 "$BT/zipalign" -f 4 build/base.apk build/aligned.apk
